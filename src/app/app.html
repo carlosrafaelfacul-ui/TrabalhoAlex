@@ -1,0 +1,144 @@
+<main class="page">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Bem vindo ao CarlosHair</p>
+      <h1>{{ titulo }}</h1>
+    </div>
+  </section>
+
+  <section class="grid">
+    <article class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="section-label">Formulario</p>
+          <h2>{{ editando ? 'Editar cliente' : 'Cadastrar cliente' }}</h2>
+        </div>
+      </div>
+
+      <form class="form-grid" (ngSubmit)="salvar()">
+        <label class="field">
+          <span>Nome</span>
+          <input
+            type="text"
+            name="nome"
+            [(ngModel)]="cliente.nome"
+            placeholder="Digite o nome do cliente"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Telefone</span>
+          <input
+            type="text"
+            name="telefone"
+            [(ngModel)]="cliente.telefone"
+            placeholder="(11) 99999-9999"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="cliente.email"
+            placeholder="cliente@email.com"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Servico</span>
+          <input
+            type="text"
+            name="servico"
+            [(ngModel)]="cliente.servico"
+            placeholder="Corte, manicure, coloracao..."
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Data do agendamento</span>
+          <input
+            type="date"
+            name="data"
+            [(ngModel)]="cliente.data"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Horario</span>
+          <input
+            type="time"
+            name="horario"
+            [(ngModel)]="cliente.horario"
+            required
+          />
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">
+            {{ editando ? 'Salvar alteracoes' : 'Cadastrar cliente' }}
+          </button>
+
+          <button type="button" class="btn btn-secondary" (click)="cancelar()">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </article>
+
+    <article class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="section-label">Agenda</p>
+          <h2>Lista de clientes</h2>
+        </div>
+        <span class="badge">{{ clientes.length }} registro(s)</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Telefone</th>
+              <th>Email</th>
+              <th>Servico</th>
+              <th>Data</th>
+              <th>Horario</th>
+              <th>Acoes</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let cliente of clientes">
+              <td>{{ cliente.id }}</td>
+              <td>{{ cliente.nome }}</td>
+              <td>{{ cliente.telefone }}</td>
+              <td>{{ cliente.email }}</td>
+              <td>{{ cliente.servico }}</td>
+              <td>{{ cliente.data | date:'dd/MM/yyyy' }}</td>
+              <td>{{ cliente.horario }}</td>
+              <td class="table-actions">
+                <button class="btn btn-warning" (click)="editar(cliente)">Editar</button>
+                <button class="btn btn-danger" (click)="excluir(cliente.id)">Excluir</button>
+              </td>
+            </tr>
+
+            <tr *ngIf="clientes.length === 0">
+              <td colspan="8" class="empty-state">
+                Nenhum cliente cadastrado no momento.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+</main>
